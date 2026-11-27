@@ -42,9 +42,14 @@
       <section class="menuCards" id="menu-cards" aria-labelledby="menu-cards-title">
         <header class="menuCardsIntro">
           <h2 id="menu-cards-title">Меню в карточках</h2>
-          <p>Откройте карточку, чтобы посмотреть её в полном размере.</p>
+          <p>Листайте карточки свайпом или стрелками. Нажмите на карточку, чтобы открыть её на весь экран.</p>
         </header>
-        <ol class="menuCardList" role="list">
+        <nav class="menuPager menuCardPager" aria-label="Листать карточки меню" hidden>
+          <button type="button" data-step="-1" aria-controls="menu-card-list" aria-label="Предыдущие карточки"><span aria-hidden="true">←</span></button>
+          <span role="status"></span>
+          <button type="button" data-step="1" aria-controls="menu-card-list" aria-label="Следующие карточки"><span aria-hidden="true">→</span></button>
+        </nav>
+        <ol class="menuCardList" id="menu-card-list" role="list">
           <li>
             <a href="/menu/cards/page-01.png" aria-label="Открыть в полном размере: Супы, основное, стейки и гарниры">
               <img src="/menu/cards/page-01.png" alt="Супы, основное, стейки и гарниры" width="1414" height="2000" decoding="async" />
@@ -86,12 +91,24 @@
 
     <dialog class="menuViewer" aria-label="Просмотр карточки меню">
       <div class="menuViewerToolbar">
-        <button class="menuViewerZoom" type="button" aria-pressed="false">Увеличить +</button>
-        <button class="menuViewerClose" type="button">Закрыть <span aria-hidden="true">×</span></button>
+        <button class="menuHome menuViewerClose" type="button">
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6" transform="rotate(-135 8 8)" /></svg>
+          </span>
+          <span>Назад</span>
+        </button>
       </div>
       <div class="menuViewerCanvas" tabindex="0" aria-label="Карточка меню, область прокрутки">
-        <img class="menuViewerImage" alt="" />
+        <div class="menuViewerStage">
+          <img class="menuViewerImage" alt="" />
+          <img class="menuViewerImage menuViewerIncoming" alt="" hidden />
+        </div>
       </div>
+      <nav class="menuPager menuViewerPager" aria-label="Листать карточки в полноэкранном просмотре" hidden>
+        <button type="button" data-step="-1" aria-label="Предыдущая карточка"><span aria-hidden="true">←</span></button>
+        <span role="status"></span>
+        <button type="button" data-step="1" aria-label="Следующая карточка"><span aria-hidden="true">→</span></button>
+      </nav>
     </dialog>
   </body>
 </html>

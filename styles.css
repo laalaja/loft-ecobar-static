@@ -784,7 +784,7 @@ footer p {
 
   .hero {
     min-height: 0;
-    padding: 19px 18px calc(34px + env(safe-area-inset-bottom));
+    padding: 19px 18px 34px;
   }
 
   .topbar {
@@ -1078,7 +1078,6 @@ footer p {
 @media (max-width: 360px), (max-height: 700px) and (max-width: 760px) {
   .hero {
     padding-inline: 15px;
-    padding-bottom: calc(34px + env(safe-area-inset-bottom));
   }
 
   .hero h1 {
