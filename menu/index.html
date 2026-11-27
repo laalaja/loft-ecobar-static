@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/menu/menu.css" />
     <script src="/script.js" defer></script>
     <script src="/menu/download.js" defer></script>
+    <script src="/menu/viewer.js" defer></script>
   </head>
   <body class="menuPage">
     <header class="menuTopbar menuWrap">
@@ -82,5 +83,15 @@
         <p class="menuOrderNote"><span>Доставка, самовывоз или бронь с предзаказом.</span><span>Способ выбирается в корзине.</span></p>
       </div>
     </main>
+
+    <dialog class="menuViewer" aria-label="Просмотр карточки меню">
+      <div class="menuViewerToolbar">
+        <button class="menuViewerZoom" type="button" aria-pressed="false">Увеличить +</button>
+        <button class="menuViewerClose" type="button">Закрыть <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="menuViewerCanvas" tabindex="0" aria-label="Карточка меню, область прокрутки">
+        <img class="menuViewerImage" alt="" />
+      </div>
+    </dialog>
   </body>
 </html>
