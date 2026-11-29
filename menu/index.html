@@ -42,14 +42,9 @@
       <section class="menuCards" id="menu-cards" aria-labelledby="menu-cards-title">
         <header class="menuCardsIntro">
           <h2 id="menu-cards-title">Меню в карточках</h2>
-          <p>Листайте карточки свайпом или стрелками. Нажмите на карточку, чтобы открыть её на весь экран.</p>
+          <p>Нажмите на карточку, чтобы открыть её на весь экран.</p>
         </header>
-        <nav class="menuPager menuCardPager" aria-label="Листать карточки меню" hidden>
-          <button type="button" data-step="-1" aria-controls="menu-card-list" aria-label="Предыдущие карточки"><span aria-hidden="true">←</span></button>
-          <span role="status"></span>
-          <button type="button" data-step="1" aria-controls="menu-card-list" aria-label="Следующие карточки"><span aria-hidden="true">→</span></button>
-        </nav>
-        <ol class="menuCardList" id="menu-card-list" role="list">
+        <ol class="menuCardList" role="list">
           <li>
             <a href="/menu/cards/page-01.png" aria-label="Открыть в полном размере: Супы, основное, стейки и гарниры">
               <img src="/menu/cards/page-01.png" alt="Супы, основное, стейки и гарниры" width="1414" height="2000" decoding="async" />
@@ -97,18 +92,12 @@
           </span>
           <span>Назад</span>
         </button>
+        <a class="menuViewerDownload" href="/menu.pdf" download="loft-menu.pdf" data-viewer-download="menu" data-menu-download aria-describedby="viewer-menu-download-status">Скачать PDF</a>
+        <a class="menuViewerDownload" href="/menu/syrups.pdf" download="loft-syrups.pdf" data-viewer-download="syrups" data-menu-download aria-describedby="viewer-syrups-download-status" hidden>Скачать PDF</a>
       </div>
-      <div class="menuViewerCanvas" tabindex="0" aria-label="Карточка меню, область прокрутки">
-        <div class="menuViewerStage">
-          <img class="menuViewerImage" alt="" />
-          <img class="menuViewerImage menuViewerIncoming" alt="" hidden />
-        </div>
-      </div>
-      <nav class="menuPager menuViewerPager" aria-label="Листать карточки в полноэкранном просмотре" hidden>
-        <button type="button" data-step="-1" aria-label="Предыдущая карточка"><span aria-hidden="true">←</span></button>
-        <span role="status"></span>
-        <button type="button" data-step="1" aria-label="Следующая карточка"><span aria-hidden="true">→</span></button>
-      </nav>
+      <p class="menuViewerStatus" id="viewer-menu-download-status" role="status" hidden><span></span> <a href="/menu.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF</a></p>
+      <p class="menuViewerStatus" id="viewer-syrups-download-status" role="status" hidden><span></span> <a href="/menu/syrups.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF</a></p>
+      <div class="menuViewerCanvas" tabindex="0" aria-label="Листы меню, область прокрутки"></div>
     </dialog>
   </body>
 </html>
