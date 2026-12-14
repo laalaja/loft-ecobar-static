@@ -37,3 +37,30 @@
 
   resetButtons();
 })();
+
+// Yandex Metrica for loftecobar.ru.
+(() => {
+  const counterId = 115080446;
+  window.ym = window.ym || function () {
+    (window.ym.a = window.ym.a || []).push(arguments);
+  };
+  window.ym.l = Date.now();
+
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://mc.yandex.ru/metrika/tag.js?id=" + counterId;
+  document.head.append(tag);
+  window.ym(counterId, "init", { accurateTrackBounce: true, trackLinks: true });
+
+  const trackOrderClick = (event) => {
+    if (event.type === "auxclick" && event.button !== 1) return;
+
+    const link = event.target.closest("a[href]");
+    if (link?.hostname === "delivery.restik.com" && /^\/loftecobar\/?$/.test(link.pathname)) {
+      window.ym(counterId, "reachGoal", "restik_order_click");
+    }
+  };
+
+  document.addEventListener("click", trackOrderClick);
+  document.addEventListener("auxclick", trackOrderClick);
+})();
