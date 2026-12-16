@@ -67,7 +67,7 @@
           </li>
 
         </ol>
-        <details class="syrupCard">
+        <details class="syrupCard" id="syrups">
           <summary>Карта сиропов <span class="syrupToggle" aria-hidden="true"></span></summary>
           <div class="syrupContent">
             <a class="syrupImage" href="/menu/syrups.png" aria-label="Открыть карту сиропов в полном размере">
@@ -99,5 +99,20 @@
       <p class="menuViewerStatus" id="viewer-syrups-download-status" role="status" hidden><span></span> <a href="/menu/syrups.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF</a></p>
       <div class="menuViewerCanvas" tabindex="0" aria-label="Листы меню, область прокрутки"></div>
     </dialog>
+    <script>
+      (() => {
+        const card = document.getElementById('syrups');
+        if (!card) return;
+
+        const revealSyrups = () => {
+          if (window.location.hash !== '#syrups') return;
+          card.open = true;
+          window.requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
+        };
+
+        revealSyrups();
+        window.addEventListener('hashchange', revealSyrups);
+      })();
+    </script>
   </body>
 </html>
